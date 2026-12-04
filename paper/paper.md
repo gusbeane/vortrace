@@ -22,6 +22,8 @@ bibliography: paper.bib
 
 <!-- compilation command (from within paper/)
 docker run --rm -it -v $PWD:/data -u $(id -u):$(id -g) openjournals/inara -o pdf,crossref ./paper.md 
+
+arXiv source tarball (pinned inara, verified compile): ./build_arxiv.sh
 -->
 
 # Summary

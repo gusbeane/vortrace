@@ -1,0 +1,34 @@
+name: arXiv source
+
+on:
+  push:
+    paths:
+      - paper/**
+      - .github/workflows/arxiv.yml
+  pull_request:
+    paths:
+      - paper/**
+      - .github/workflows/arxiv.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arxiv:
+    name: Build arXiv tarball
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build and verify arXiv source
+        run: paper/build_arxiv.sh "$RUNNER_TEMP/arxiv"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: arxiv-source
+          path: |
+            ${{ runner.temp }}/arxiv/vortrace_arxiv.tar.gz
+            ${{ runner.temp }}/arxiv/vortrace.pdf
