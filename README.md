@@ -92,6 +92,10 @@ A one-dimensional integral through an unstructured mesh at first glance seems ve
     b. Return to 1 and start the integrals `p_a -- p_s` and `p_s -- p_b`.
 
 
+## Citing ``vortrace``
+
+If you use `vortrace` in your research, please cite it using the "Cite this repository" button on the [GitHub page](https://github.com/gusbeane/vortrace), which provides APA and BibTeX formats generated from [`CITATION.cff`](CITATION.cff).
+
 ## License
 
 `vortrace` is released under the MIT License. It is authored by Angus Beane and Matthew C. Smith.
