@@ -25,5 +25,4 @@ pytest-of-abeane/
 paper/paper.crossref
 paper/paper.pdf
 
-# arXiv build output (paper/build_arxiv.sh)
-paper/arxiv_build/
+paper/paper.preprint.tex
