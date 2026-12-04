@@ -24,3 +24,5 @@ pytest-of-abeane/
 .claude/
 paper/paper.crossref
 paper/paper.pdf
+
+paper/paper.preprint.tex
