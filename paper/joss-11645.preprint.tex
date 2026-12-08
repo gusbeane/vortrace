@@ -1,0 +1,545 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{american}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\providecommand{\pandocbounded}[1]{#1}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={vortrace: Fast and Exact Projections through Voronoi
+Meshes},
+  pdfauthor={Angus Beane, Matthew C. Smith},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\texttt{vortrace}: Fast and Exact Projections through Voronoi
+Meshes}
+
+\definecolor{c53baa1}{RGB}{83,186,161}
+\definecolor{c202826}{RGB}{32,40,38}
+\def \rorglobalscale {0.1}
+\newcommand{\rorlogo}{%
+\begin{tikzpicture}[y=1cm, x=1cm, yscale=\rorglobalscale,xscale=\rorglobalscale, every node/.append style={scale=\rorglobalscale}, inner sep=0pt, outer sep=0pt]
+  \begin{scope}[even odd rule,line join=round,miter limit=2.0,shift={(-0.025, 0.0216)}]
+    \path[fill=c53baa1,nonzero rule,line join=round,miter limit=2.0] (1.8164, 3.012) -- (1.4954, 2.5204) -- (1.1742, 3.012) -- (1.8164, 3.012) -- cycle;
+    \path[fill=c53baa1,nonzero rule,line join=round,miter limit=2.0] (3.1594, 3.012) -- (2.8385, 2.5204) -- (2.5172, 3.012) -- (3.1594, 3.012) -- cycle;
+    \path[fill=c53baa1,nonzero rule,line join=round,miter limit=2.0] (1.1742, 0.0669) -- (1.4954, 0.5588) -- (1.8164, 0.0669) -- (1.1742, 0.0669) -- cycle;
+    \path[fill=c53baa1,nonzero rule,line join=round,miter limit=2.0] (2.5172, 0.0669) -- (2.8385, 0.5588) -- (3.1594, 0.0669) -- (2.5172, 0.0669) -- cycle;
+    \path[fill=c202826,nonzero rule,line join=round,miter limit=2.0] (3.8505, 1.4364).. controls (3.9643, 1.4576) and (4.0508, 1.5081) .. (4.1098, 1.5878).. controls (4.169, 1.6674) and (4.1984, 1.7642) .. (4.1984, 1.8777).. controls (4.1984, 1.9719) and (4.182, 2.0503) .. (4.1495, 2.1132).. controls (4.1169, 2.1762) and (4.0727, 2.2262) .. (4.0174, 2.2635).. controls (3.9621, 2.3006) and (3.8976, 2.3273) .. (3.824, 2.3432).. controls (3.7505, 2.359) and (3.6727, 2.367) .. (3.5909, 2.367) -- (2.9676, 2.367) -- (2.9676, 1.8688).. controls (2.9625, 1.8833) and (2.9572, 1.8976) .. (2.9514, 1.9119).. controls (2.9083, 2.0164) and (2.848, 2.1056) .. (2.7705, 2.1791).. controls (2.6929, 2.2527) and (2.6014, 2.3093) .. (2.495, 2.3487).. controls (2.3889, 2.3881) and (2.2728, 2.408) .. (2.1468, 2.408).. controls (2.0209, 2.408) and (1.905, 2.3881) .. (1.7986, 2.3487).. controls (1.6925, 2.3093) and (1.6007, 2.2527) .. (1.5232, 2.1791).. controls (1.4539, 2.1132) and (1.3983, 2.0346) .. (1.3565, 1.9436).. controls (1.3504, 2.009) and (1.3351, 2.0656) .. (1.3105, 2.1132).. controls (1.2779, 2.1762) and (1.2338, 2.2262) .. (1.1785, 2.2635).. controls (1.1232, 2.3006) and (1.0586, 2.3273) .. (0.985, 2.3432).. controls (0.9115, 2.359) and (0.8337, 2.367) .. (0.7519, 2.367) -- (0.1289, 2.367) -- (0.1289, 0.7562) -- (0.4837, 0.7562) -- (0.4837, 1.4002) -- (0.6588, 1.4002) -- (0.9956, 0.7562) -- (1.4211, 0.7562) -- (1.0118, 1.4364).. controls (1.1255, 1.4576) and (1.2121, 1.5081) .. (1.2711, 1.5878).. controls (1.2737, 1.5915) and (1.2761, 1.5954) .. (1.2787, 1.5991).. controls (1.2782, 1.5867) and (1.2779, 1.5743) .. (1.2779, 1.5616).. controls (1.2779, 1.4327) and (1.2996, 1.3158) .. (1.3428, 1.2113).. controls (1.3859, 1.1068) and (1.4462, 1.0176) .. (1.5237, 0.944).. controls (1.601, 0.8705) and (1.6928, 0.8139) .. (1.7992, 0.7744).. controls (1.9053, 0.735) and (2.0214, 0.7152) .. (2.1474, 0.7152).. controls (2.2733, 0.7152) and (2.3892, 0.735) .. (2.4956, 0.7744).. controls (2.6016, 0.8139) and (2.6935, 0.8705) .. (2.771, 0.944).. controls (2.8482, 1.0176) and (2.9086, 1.1068) .. (2.952, 1.2113).. controls (2.9578, 1.2253) and (2.9631, 1.2398) .. (2.9681, 1.2544) -- (2.9681, 0.7562) -- (3.3229, 0.7562) -- (3.3229, 1.4002) -- (3.4981, 1.4002) -- (3.8349, 0.7562) -- (4.2603, 0.7562) -- (3.8505, 1.4364) -- cycle(0.9628, 1.7777).. controls (0.9438, 1.7534) and (0.92, 1.7357) .. (0.8911, 1.7243).. controls (0.8623, 1.7129) and (0.83, 1.706) .. (0.7945, 1.7039).. controls (0.7588, 1.7015) and (0.7252, 1.7005) .. (0.6932, 1.7005) -- (0.4839, 1.7005) -- (0.4839, 2.0667) -- (0.716, 2.0667).. controls (0.7477, 2.0667) and (0.7805, 2.0643) .. (0.8139, 2.0598).. controls (0.8472, 2.0553) and (0.8768, 2.0466) .. (0.9025, 2.0336).. controls (0.9282, 2.0206) and (0.9496, 2.0021) .. (0.9663, 1.9778).. controls (0.9829, 1.9534) and (0.9914, 1.9209) .. (0.9914, 1.8799).. controls (0.9914, 1.8362) and (0.9819, 1.8021) .. (0.9628, 1.7777) -- cycle(2.6125, 1.3533).. controls (2.5889, 1.2904) and (2.5553, 1.2359) .. (2.5112, 1.1896).. controls (2.4672, 1.1433) and (2.4146, 1.1073) .. (2.3529, 1.0814).. controls (2.2916, 1.0554) and (2.2228, 1.0427) .. (2.1471, 1.0427).. controls (2.0712, 1.0427) and (2.0026, 1.0557) .. (1.9412, 1.0814).. controls (1.8799, 1.107) and (1.8272, 1.1433) .. (1.783, 1.1896).. controls (1.7391, 1.2359) and (1.7052, 1.2904) .. (1.6817, 1.3533).. controls (1.6581, 1.4163) and (1.6465, 1.4856) .. (1.6465, 1.5616).. controls (1.6465, 1.6359) and (1.6581, 1.705) .. (1.6817, 1.7687).. controls (1.7052, 1.8325) and (1.7388, 1.8873) .. (1.783, 1.9336).. controls (1.8269, 1.9799) and (1.8796, 2.0159) .. (1.9412, 2.0418).. controls (2.0026, 2.0675) and (2.0712, 2.0804) .. (2.1471, 2.0804).. controls (2.223, 2.0804) and (2.2916, 2.0675) .. (2.3529, 2.0418).. controls (2.4143, 2.0161) and (2.467, 1.9799) .. (2.5112, 1.9336).. controls (2.5551, 1.8873) and (2.5889, 1.8322) .. (2.6125, 1.7687).. controls (2.636, 1.705) and (2.6477, 1.6359) .. (2.6477, 1.5616).. controls (2.6477, 1.4856) and (2.636, 1.4163) .. (2.6125, 1.3533) -- cycle(3.8015, 1.7777).. controls (3.7825, 1.7534) and (3.7587, 1.7357) .. (3.7298, 1.7243).. controls (3.701, 1.7129) and (3.6687, 1.706) .. (3.6333, 1.7039).. controls (3.5975, 1.7015) and (3.5639, 1.7005) .. (3.5319, 1.7005) -- (3.3226, 1.7005) -- (3.3226, 2.0667) -- (3.5547, 2.0667).. controls (3.5864, 2.0667) and (3.6192, 2.0643) .. (3.6526, 2.0598).. controls (3.6859, 2.0553) and (3.7155, 2.0466) .. (3.7412, 2.0336).. controls (3.7669, 2.0206) and (3.7883, 2.0021) .. (3.805, 1.9778).. controls (3.8216, 1.9534) and (3.8301, 1.9209) .. (3.8301, 1.8799).. controls (3.8301, 1.8362) and (3.8206, 1.8021) .. (3.8015, 1.7777) -- cycle;
+  \end{scope}
+\end{tikzpicture}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Authors and Affiliations
+
+\usepackage[affil-it]{authblk}
+\usepackage{orcidlink}
+%% \renewcommand\Authsep{, }
+\setlength{\affilsep}{1em}
+\author[1%
+  %
+  ]{Angus Beane%
+    \,\orcidlink{0000-0002-8658-1453}\,%
+    }
+\author[2%
+  %
+  ]{Matthew C. Smith%
+    \,\orcidlink{0000-0002-9849-877X}\,%
+    }
+
+\affil[1]{New York University, United States%
+  }
+\affil[2]{Max-Planck-Institut für Astrophysik, Germany%
+  }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\date{16 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Summary}\label{summary}
+
+It is common to use a Voronoi mesh to represent a continuous
+distribution, for example in astrophysical fluid simulations. This
+approach has several attractive properties, such as the ability for the
+mesh to smoothly adapt its resolution and for the mesh to move with the
+fluid's bulk velocity. However, compared to a structured, regular mesh,
+Voronoi meshes are a more complicated data structure to represent and
+manipulate, integrating through them is more cumbersome, and an explicit
+mesh construction is computationally and memory intensive.
+\texttt{vortrace} is a Python package for performing fast and exact
+integrals through Voronoi meshes. It makes the minimum number of nearest
+neighbor searches possible and does not perform a costly mesh
+construction. Its intended use case is for post-processing simulation
+output from codes that use Voronoi mesh representations, such as the
+magnetohydrodynamics code \texttt{AREPO} (\citeproc{ref-AREPO}{Springel,
+2010}). Other codes which use or support Voronoi mesh representations
+include \texttt{TESS} (\citeproc{ref-Duffell2011}{Duffell \& MacFadyen,
+2011}), \texttt{FVMHD3D} (\citeproc{ref-Gaburov2012}{Gaburov et al.,
+2012}), \texttt{SHADOWFAX}
+(\citeproc{ref-Vandenbroucke2016}{Vandenbroucke \& De Rijcke, 2016}),
+\texttt{ChaNGa} (\citeproc{ref-Chang2017}{Chang et al., 2017}), and
+\texttt{CMACIONIZE} (\citeproc{ref-Vandenbroucke2018}{Vandenbroucke \&
+Wood, 2018}). Compared to codes which make projections by first
+explicitly constructing the mesh, \texttt{vortrace} is between 6 and 12
+times faster and uses between 5 and 18 times less memory.
+
+\section{Statement of need}\label{statement-of-need}
+
+Nearly all systems in astrophysics are observed in projection, and so
+efficient methods for taking projections of astrophysical simulations is
+essential. The ease of this projection is directly impacted by the
+choice for discretizing the continuous fluid distribution. For example,
+in a Cartesian or adaptive mesh one can geometrically select the cells
+that intersect a ray and determine their intersection widths. Or in
+smoothed particle hydrodynamics, one can efficiently select the gas
+particles where the ray intersects their smoothing kernel.
+
+However, for approaches that rely on an unstructured Voronoi mesh, these
+projections are significantly more complicated. It is not obvious which
+cells intersect a ray and what their intersection widths are. If the
+Voronoi mesh is available, then the integral can be done exactly. But
+the mesh construction can be a costly operation, and navigating Voronoi
+mesh data structures adds algorithmic complexity. If the Voronoi mesh is
+not available, then one can attempt to sample points along the ray,
+determine the value of the field at each point, and take a sum. However,
+because one does not know \emph{a priori} where the intersections are,
+and because a cell along the ray might be very small but nonetheless
+very dense, it is necessary to grossly oversample the ray to get an
+exact result.
+
+\texttt{vortrace} solves the issues with both of these prior methods by
+segmenting the ray at exactly the faces of each cell. It does this by
+using the properties of the Voronoi mesh without relying on an explicit
+mesh construction. This allows \texttt{vortrace} to make the fewest
+number of nearest neighbor searches possible, and gives the exact
+integral even if the ray intersects tiny cells.
+
+\section{State of the field}\label{state-of-the-field}
+
+Many tools exist for this common operation of projections through
+astrophysical fluids. We focus here specifically on their treatment of
+unstructured Voronoi meshes.
+
+Many packages simply treat the Voronoi mesh as if it were an SPH
+simulation, taking the smoothing length of each particle to be a
+constant multiple of the cell size. This is done in, e.g., \texttt{yt}
+(\citeproc{ref-yt}{Turk et al., 2011}) and \texttt{gadgetviewer}
+(\citeproc{ref-gadgetviewer}{Helly, 2025}). These codes have an
+advantage of being efficient and easy to use, and \texttt{yt} integrates
+naturally into Python-based workflows. However, the computed projections
+are not exact and will overly smooth the integral, especially in dense
+regions.
+
+We demonstrate this in \autoref{fig:yt}, showing a projection through an
+isolated dwarf-galaxy simulation from (\citeproc{ref-Smith2026}{M. C.
+Smith, 2026}), with a mass resolution of \(2.5\,M_{\odot}\) at
+\(t\sim800\,\text{Myr}\). The left and middle panels show the exact
+(\texttt{vortrace}) and SPH (\texttt{yt}) projections. Insets for an
+underdense region and a dense region are shown with sizes of 250~pc and
+15~pc respectively. These insets have their own color bars to better
+show the difference between the two projections. It is clear from the
+visible edges in the insets that the \texttt{vortrace} projection more
+faithfully represents the underlying Voronoi mesh, while the \texttt{yt}
+projection smooths this small-scale structure. This is shown
+quantitatively in the right panel, where errors in the insets are
+typically on the order of \(10\text{--}20\%\).
+
+For the projection in \autoref{fig:yt}, we further show the distribution
+of errors for all pixels in \autoref{fig:hist}. The distribution is
+roughly symmetric with \(10\%\) of pixels having errors greater than
+\(\sim7\%\).
+
+On a single thread, \texttt{yt} takes 21.3~s compared to 281.3~s for
+\texttt{vortrace}.\footnote{These numbers exclude building the particle
+  bitmap index of \texttt{yt} and the kD-tree of \texttt{vortrace}. Both
+  are single-threaded and take 18.6 and 13.3~s, respectively. Also note
+  that we set the \texttt{yt} chunk size to 0, meaning that each
+  snapshot file is a chunk.} However, \texttt{vortrace} parallelizes
+more efficiently -- on 32 cores, the timings are 14.4~s compared to
+19.2~s for \texttt{yt} and \texttt{vortrace}, respectively. For quick
+visualization purposes, the accuracy difference between the two is not
+so important, and so an SPH approach as in \texttt{yt} may be preferred.
+However, for use cases where accuracy is important, especially in the
+tails of the integrated distribution, then taking the exact projection
+would be preferred.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{yt_comparison/yt_comparison.pdf}}
+\caption{Column density through a 4 kpc slab of an isolated dwarf-galaxy
+simulation. The mass resolution is \(2.5\,M_{\odot}\) and cells vary in
+size from 1 to 7 pc in the disk. The main image has side length of
+\(6\,\text{kpc}\) with \(1024^2\) pixels. The left panel shows the exact
+computation with \texttt{vortrace} and the middle panel shows the
+SPH-kernel calculation with \texttt{yt}. We use the default smoothing
+length of \(h=2\,r_\mathrm{cell}\). The right panel shows the relative
+difference between the two. Each panel has two insets, a 250~pc window
+on an underdense region (upper) and a 15~pc window on a dense region
+(lower). Each inset has a separate \(256^2\) grid and its own colorbar
+in the left and middle panels. The scripts that produce this figure are
+included in the repository
+(\texttt{paper/yt\_comparison/}).\label{fig:yt}}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{yt_comparison/error_histogram.pdf}
+\caption{Distribution of the per-pixel relative error of the SPH-kernel
+treatment, \((\mathrm{yt} - \mathrm{vortrace}) / \mathrm{vortrace}\),
+for the projection of \autoref{fig:yt}.\label{fig:hist}}
+\end{figure}
+
+Other packages compute the exact result by constructing the Voronoi
+mesh, either for the full box or in a sufficiently large cylinder around
+the ray. This is done in, e.g., \texttt{COLT} (\citeproc{ref-COLT}{A.
+Smith et al., 2015}) and \texttt{SKIRT} (\citeproc{ref-SKIRT9}{Camps \&
+Baes, 2020}). These codes perform full radiative transfer calculations,
+but for simpler integrals the extra machinery is not necessary. A
+similar method using the full mesh is implemented in the private version
+of \texttt{AREPO}. These codes do not have simple Python interfaces, and
+the mesh construction can be expensive, making their integration in
+workflows that do not require radiative transfer or the full mesh
+cumbersome. On the same test case as in \autoref{fig:yt}, we compared to
+\texttt{COLT} and \texttt{SKIRT} and found that \texttt{vortrace} is
+between 6 and 12 times faster and uses between 5 and 18 times less
+memory. More details are given in the documentation.
+
+\section{Software design}\label{software-design}
+
+The main philosophy behind \texttt{vortrace} is to give the exact
+integral through a Voronoi mesh without sacrificing performance and ease
+of use. The algorithm itself (described in the README file) is
+inherently efficient and exact, and is implemented in a C++ backend. We
+then implement a Python wrapper around this backend using
+\texttt{pybind11} (\citeproc{ref-pybind11}{Jakob et al., 2017}). The
+package is installable via \texttt{pip}.
+
+The general workflow of using the package is to first provide the
+interface with a set of mesh generating points, generating a point cloud
+object. This object contains methods that allow the user to provide an
+arbitrary set of start and end points of rays to be integrated along.
+Common projections (e.g., a flat \(x\)-\(y\) grid) and plotting routines
+are provided, though we expect in many cases the user will want to fine
+tune the projections or plots to their needs or taste.
+
+\texttt{vortrace} attempts to strike a balance between being useful in a
+wide variety of use cases without being overly sprawling and
+complicated. For example, we used the kD-tree package \texttt{nanoflann}
+(\citeproc{ref-blanco2014nanoflann}{Blanco \& Rai, 2014}) in lieu of
+implementing our own. We have also provided some minimal utilities for
+common projections, e.g.~along coordinate axes, and simple plotting
+routines (\texttt{vortrace.plot}). However, we leave more complicated
+operations like movie making to the user.
+
+\section{Minimal example}\label{minimal-example}
+
+This example assumes standard \texttt{Gadget}/\texttt{AREPO} units of
+kpc for length and \(10^{10}\,M_{\odot}\) for mass. A more thorough
+demonstration of the capabilities of \texttt{vortrace} is given in the
+documentation.
+
+\begin{verbatim}
+# assuming pos and rho have been defined elsewhere
+# pos is a (N,3) numpy array
+# rho is a (N,) numpy array
+BoxSize = 100
+center = np.array([BoxSize]*3)/2.
+
+# define image grid. e.g., want to make a 20 kpc x 20 kpc image
+L = 20
+extent = [center[0]-L/2., center[0]+L/2., center[1]-L/2., center[1]+L/2.]
+
+# integrate through the full box along the z-axis with resolution 256^2
+bounds = [0, BoxSize]
+npix = 256
+
+# now we make the projection. proj_xy is a (npix, npix) numpy array
+import vortrace as vt
+pc = vt.ProjectionCloud(pos, rho)
+proj_xy = pc.grid_projection(extent, npix, bounds)
+\end{verbatim}
+
+\section{Research impact statement}\label{research-impact-statement}
+
+\texttt{vortrace} has been used in a number of publications for
+generating images and videos of galaxies (\citeproc{ref-Beane25a}{Beane,
+2025}; \citeproc{ref-Beane25b}{Beane et al., 2025};
+\citeproc{ref-Lucchini26}{Lucchini, Abramson, et al., 2026};
+\citeproc{ref-Lucchini26b}{Lucchini, Connor, et al., 2026};
+\citeproc{ref-Ortame26}{Ortame et al., 2026}; \citeproc{ref-Smith21}{M.
+C. Smith, 2021}, \citeproc{ref-Smith2026}{2026};
+\citeproc{ref-Smith21b}{M. C. Smith et al., 2021};
+\citeproc{ref-Smith24a}{M. C. Smith, Fielding, Bryan, Kim, et al.,
+2024}; \citeproc{ref-Smith24b}{M. C. Smith, Fielding, Bryan, Bennett, et
+al., 2024}; \citeproc{ref-Sullivan2026}{Sullivan et al., 2026}).
+Furthermore, the algorithm developed by Konietzka et al.
+(\citeproc{ref-Konietzka25}{2025}) to compute electron dispersion
+measures for fast radio bursts is closely related to vortrace,
+demonstrating the broad utility of this type of approach.
+
+\section{AI usage disclosure}\label{ai-usage-disclosure}
+
+The initial version of the code did not use generative AI tools. Later
+development has used Anthropic's Claude Code for refactoring, fixing
+bugs, writing documentation, and adding some new convenience features
+like support for periodic boundary conditions. All commits authored by
+Claude Code are indicated in the commit itself, a standard testing
+framework is used with continuous integration through GitHub actions,
+and all changes were submitted as pull requests and vetted by the first
+author. This manuscript was written by the authors with suggestions made
+by Claude.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+We would like to thank Scott Lucchini for providing extensive feedback
+and testing \texttt{vortrace} at various stages of development. We would
+also like to thank Lars Hernquist, Ruediger Pakmor, Adrian Price-Whelan,
+and Aaron Smith for helpful discussions.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-Beane25a}
+Beane, A. (2025). {Rising from the Ashes: A Metallicity-dependent Star
+Formation Gap Splits the Milky Way's {\(\alpha\)} Sequences}.
+\emph{982}(2), 106. \url{https://doi.org/10.3847/1538-4357/adb83e}
+
+\bibitem[\citeproctext]{ref-Beane25b}
+Beane, A., Johnson, J. W., Semenov, V. A., Hernquist, L., Chandra, V.,
+\& Conroy, C. (2025). {Rising from the Ashes. II. The Bar-driven
+Abundance Bimodality of the Milky Way}. \emph{985}(2), 221.
+\url{https://doi.org/10.3847/1538-4357/adceab}
+
+\bibitem[\citeproctext]{ref-blanco2014nanoflann}
+Blanco, J. L., \& Rai, P. K. (2014). \emph{Nanoflann: A {C}++
+header-only fork of {FLANN}, a library for nearest neighbor ({NN}) with
+KD-trees}. \url{https://github.com/jlblancoc/nanoflann}.
+
+\bibitem[\citeproctext]{ref-SKIRT9}
+Camps, P., \& Baes, M. (2020). {SKIRT 9: Redesigning an advanced dust
+radiative transfer code to allow kinematics, line transfer and
+polarization by aligned dust grains}. \emph{Astronomy and Computing},
+\emph{31}, 100381. \url{https://doi.org/10.1016/j.ascom.2020.100381}
+
+\bibitem[\citeproctext]{ref-Chang2017}
+Chang, P., Wadsley, J., \& Quinn, T. R. (2017). {A moving-mesh
+hydrodynamic solver for ChaNGa}. \emph{471}(3), 3577--3589.
+\url{https://doi.org/10.1093/mnras/stx1809}
+
+\bibitem[\citeproctext]{ref-Duffell2011}
+Duffell, P. C., \& MacFadyen, A. I. (2011). {TESS: A Relativistic
+Hydrodynamics Code on a Moving Voronoi Mesh}. \emph{197}(2), 15.
+\url{https://doi.org/10.1088/0067-0049/197/2/15}
+
+\bibitem[\citeproctext]{ref-Gaburov2012}
+Gaburov, E., Johansen, A., \& Levin, Y. (2012). {Magnetically Levitating
+Accretion Disks around Supermassive Black Holes}. \emph{758}(2), 103.
+\url{https://doi.org/10.1088/0004-637X/758/2/103}
+
+\bibitem[\citeproctext]{ref-gadgetviewer}
+Helly, J. (2025). Gadgetviewer. In \emph{GitHub repository}. GitHub.
+\url{https://github.com/jchelly/gadgetviewer}
+
+\bibitem[\citeproctext]{ref-pybind11}
+Jakob, W., Rhinelander, J., \& Moldovan, D. (2017). \emph{pybind11 --
+seamless operability between c++11 and python}.
+
+\bibitem[\citeproctext]{ref-Konietzka25}
+Konietzka, R. M., Connor, L., Semenov, V. A., Beane, A., Springel, V.,
+\& Hernquist, L. (2025). {Ray-tracing Fast Radio Bursts Through
+IllustrisTNG: Cosmological Dispersion Measures from Redshift 0 to 5.5}.
+\emph{arXiv e-Prints}, arXiv:2507.07090.
+\url{https://doi.org/10.48550/arXiv.2507.07090}
+
+\bibitem[\citeproctext]{ref-Lucchini26}
+Lucchini, S., Abramson, C., Hummels, C., Conroy, C., Hernquist, L., \&
+Smith, A. (2026). {ENhanced Galactic Atmospheres With Arepo: Resolving
+the CGM at 200 pc with the ENGAWA Simulations}. \emph{arXiv e-Prints},
+arXiv:2603.05584. \url{https://doi.org/10.48550/arXiv.2603.05584}
+
+\bibitem[\citeproctext]{ref-Lucchini26b}
+Lucchini, S., Connor, L., McCarty, S., \& Konietzka, R. M. (2026). {A
+New Model for the Milky Way Halo Dispersion Measure with the ENGAWA
+Simulations: Low DMs and Large Anisotropy}. \emph{arXiv e-Prints},
+arXiv:2607.20601. \url{https://doi.org/10.48550/arXiv.2607.20601}
+
+\bibitem[\citeproctext]{ref-Ortame26}
+Ortame, G., Bourne, M. A., Koudmani, S., Sijacki, D., D'Eugenio, F., \&
+Maiolino, R. (2026). {Small hosts, big appetites: unveiling rapid and
+early low-mass black hole growth in cosmological zoom-in simulations of
+dwarf galaxies}. \emph{arXiv e-Prints}, arXiv:2603.00241.
+\url{https://doi.org/10.48550/arXiv.2603.00241}
+
+\bibitem[\citeproctext]{ref-COLT}
+Smith, A., Safranek-Shrader, C., Bromm, V., \& Milosavljević, M. (2015).
+{The Lyman {\(\alpha\)} signature of the first galaxies}. \emph{449}(4),
+4336--4362. \url{https://doi.org/10.1093/mnras/stv565}
+
+\bibitem[\citeproctext]{ref-Smith21}
+Smith, M. C. (2021). {The sensitivity of stellar feedback to IMF
+averaging versus IMF sampling in galaxy formation simulations}.
+\emph{502}(4), 5417--5437. \url{https://doi.org/10.1093/mnras/stab291}
+
+\bibitem[\citeproctext]{ref-Smith2026}
+Smith, M. C. (2026). {Imladris: a detailed and flexible model for galaxy
+simulations with individual stars}. \emph{549}(3), stag959.
+\url{https://doi.org/10.1093/mnras/stag959}
+
+\bibitem[\citeproctext]{ref-Smith21b}
+Smith, M. C., Bryan, G. L., Somerville, R. S., Hu, C.-Y., Teyssier, R.,
+Burkhart, B., \& Hernquist, L. (2021). {Efficient early stellar feedback
+can suppress galactic outflows by reducing supernova clustering}.
+\emph{506}(3), 3882--3915. \url{https://doi.org/10.1093/mnras/stab1896}
+
+\bibitem[\citeproctext]{ref-Smith24b}
+Smith, M. C., Fielding, D. B., Bryan, G. L., Bennett, J. S., Kim, C.-G.,
+Ostriker, E. C., \& Somerville, R. S. (2024). {ARKENSTONE - II. A model
+for unresolved cool clouds entrained in galactic winds in cosmological
+simulations}. \emph{535}(4), 3550--3576.
+\url{https://doi.org/10.1093/mnras/stae2589}
+
+\bibitem[\citeproctext]{ref-Smith24a}
+Smith, M. C., Fielding, D. B., Bryan, G. L., Kim, C.-G., Ostriker, E.
+C., Somerville, R. S., Stern, J., Su, K.-Y., Weinberger, R., Hu, C.-Y.,
+Forbes, J. C., Hernquist, L., Burkhart, B., \& Li, Y. (2024).
+{ARKENSTONE - I. A novel method for robustly capturing high specific
+energy outflows in cosmological simulations}. \emph{527}(1), 1216--1243.
+\url{https://doi.org/10.1093/mnras/stad3168}
+
+\bibitem[\citeproctext]{ref-AREPO}
+Springel, V. (2010). {E pur si muove: Galilean-invariant cosmological
+hydrodynamical simulations on a moving mesh}. \emph{401}(2), 791--851.
+\url{https://doi.org/10.1111/j.1365-2966.2009.15715.x}
+
+\bibitem[\citeproctext]{ref-Sullivan2026}
+Sullivan, J. M., Bryan, G. L., Smith, M. C., Bennett, J. S., Fielding,
+D. B., Terrazas, B. A., Koudmani, S., Somerville, R. S., \& Hirschmann,
+M. (2026). {ARKENSTONE BH: a model for high specific energy black hole
+feedback in cosmological simulations}. \emph{551}(2), stag1520.
+\url{https://doi.org/10.1093/mnras/stag1520}
+
+\bibitem[\citeproctext]{ref-yt}
+Turk, M. J., Smith, B. D., Oishi, J. S., Skory, S., Skillman, S. W.,
+Abel, T., \& Norman, M. L. (2011). {yt: A Multi-code Analysis Toolkit
+for Astrophysical Simulation Data}. \emph{The Astrophysical Journal
+Supplement Series}, \emph{192}, 9.
+\url{https://doi.org/10.1088/0067-0049/192/1/9}
+
+\bibitem[\citeproctext]{ref-Vandenbroucke2016}
+Vandenbroucke, B., \& De Rijcke, S. (2016). {The moving mesh code
+SHADOWFAX}. \emph{Astronomy and Computing}, \emph{16}, 109--130.
+\url{https://doi.org/10.1016/j.ascom.2016.05.001}
+
+\bibitem[\citeproctext]{ref-Vandenbroucke2018}
+Vandenbroucke, B., \& Wood, K. (2018). {The Monte Carlo photoionization
+and moving-mesh radiation hydrodynamics code CMACIONIZE}.
+\emph{Astronomy and Computing}, \emph{23}, 40.
+\url{https://doi.org/10.1016/j.ascom.2018.02.005}
+
+\end{CSLReferences}
+
+\end{document}
