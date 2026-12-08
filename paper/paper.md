@@ -18,16 +18,10 @@ affiliations:
    index: 2
 date: 16 November 2026
 bibliography: paper.bib
-# inara's preprint template predates pandoc 3.2.1, which emits \pandocbounded
-header-includes: |
-  \providecommand{\pandocbounded}[1]{#1}
 ---
 
 <!-- compilation command (from within paper/)
 docker run --rm -it -v $PWD:/data -u $(id -u):$(id -g) openjournals/inara -o pdf,crossref ./paper.md 
-
-arXiv source (LaTeX + figures; built in CI by .github/workflows/arxiv.yml)
-docker run --rm -it -v $PWD:/data -u $(id -u):$(id -g) openjournals/inara -o preprint ./paper.md
 -->
 
 # Summary
