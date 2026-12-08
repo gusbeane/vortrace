@@ -18,6 +18,10 @@ affiliations:
    index: 2
 date: 16 November 2026
 bibliography: paper.bib
+# inara's preprint template (used by `@editorialbot generate preprint`)
+# predates pandoc 3.2.1, which emits \pandocbounded without defining it.
+header-includes: |
+  \providecommand{\pandocbounded}[1]{#1}
 ---
 
 <!-- compilation command (from within paper/)
